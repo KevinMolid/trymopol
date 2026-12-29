@@ -56,3 +56,113 @@ body {
     transition: none;
   }
 }
+
+/* To spillerplasser på hver side av brettet. På små skjermer ligger de under brettet. */
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 1400px;
+  align-items: center;
+  justify-items: center;
+}
+
+.game-layout > .game-board {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.player-column {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.player-slot {
+  height: 150px;
+}
+
+.player-token {
+  display: inline-flex;
+  width: 44px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  background: var(--token-color);
+  color: var(--token-ink);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18), 0 2px 4px rgb(0 0 0 / 0.25);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.slot-token {
+  width: 52px;
+  font-size: 30px;
+}
+
+.picker-token {
+  width: 43px;
+  font-size: 25px;
+}
+
+.start-tokens {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: 2px;
+}
+
+.start-tokens > span {
+  display: flex;
+}
+
+.board-token {
+  width: clamp(8px, 2.4cqw, 20px);
+  font-size: clamp(6px, 1.6cqw, 13px);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.2);
+}
+
+.player-dialog {
+  max-height: calc(100dvh - 32px);
+}
+
+.player-dialog::backdrop {
+  background: rgb(13 7 23 / 0.76);
+  backdrop-filter: blur(3px);
+}
+
+@media (min-width: 900px) {
+  .game-layout {
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr) minmax(140px, 220px);
+    gap: clamp(12px, 2vw, 28px);
+  }
+
+  .game-layout > .game-board {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .player-column-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .player-column-right {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .player-column {
+    gap: 20px;
+  }
+
+  .player-slot {
+    height: 158px;
+  }
+}

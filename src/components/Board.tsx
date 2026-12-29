@@ -1,7 +1,9 @@
 import { boardSpaces } from '../lib/board'
 import Dice from './Dice'
+import PlayerToken from './PlayerToken'
+import type { Player } from '../lib/players'
 
-export default function Board() {
+export default function Board({ players }: { players: Player[] }) {
   return (
     <section
       aria-label="Trymopol-spillebrett"
@@ -12,7 +14,7 @@ export default function Board() {
           key={space.id}
           data-space={space.id}
           aria-label={space.name || `Felt ${space.id + 1}`}
-          className={`flex min-w-0 items-center justify-center text-center text-white ${
+          className={`flex min-w-0 flex-col items-center justify-center gap-0.5 text-center text-white ${
             space.id === 0
               ? 'bg-[#7045a3] font-black tracking-wider'
               : space.isCorner
@@ -22,6 +24,15 @@ export default function Board() {
           style={{ gridRow: space.row, gridColumn: space.column }}
         >
           {space.name && <span className="start-label">{space.name}</span>}
+          {space.id === 0 && players.length > 0 && (
+            <div className="start-tokens" aria-label="Spillere på start">
+              {players.map((player) => (
+                <span key={player.id} aria-label={player.name} title={player.name}>
+                  <PlayerToken tokenId={player.tokenId} className="board-token" />
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       ))}
 
