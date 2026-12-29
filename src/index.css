@@ -16,8 +16,8 @@ body {
 }
 
 .game-board {
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  grid-template-rows: repeat(10, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(6, minmax(0, 1fr)) minmax(0, 1.5fr);
+  grid-template-rows: minmax(0, 1.5fr) repeat(6, minmax(0, 1fr)) minmax(0, 1.5fr);
   gap: 2px;
   /* Bordet skalerer både etter skjermbredde og skjermhøyde. */
   max-width: min(860px, calc(100dvh - 24px));
@@ -25,7 +25,23 @@ body {
 }
 
 .board-center {
-  grid-area: 2 / 2 / 10 / 10;
+  grid-area: 2 / 2 / -2 / -2;
+  /* Terningene skaleres etter størrelsen på selve midtpartiet. */
+  container-type: inline-size;
+}
+
+.center-dice > div {
+  gap: clamp(2px, 0.8cqw, 5px);
+}
+
+.center-dice .dice-trigger {
+  width: clamp(42px, 22cqw, 132px);
+  gap: clamp(3px, 1.7cqw, 10px);
+  padding: clamp(2px, 0.9cqw, 6px);
+}
+
+.center-dice .dice-caption {
+  font-size: clamp(6px, 1.7cqw, 11px);
 }
 
 .start-label {
