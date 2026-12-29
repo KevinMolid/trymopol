@@ -1,4 +1,5 @@
 export const PLAYER_LIMIT = 4
+export const STARTING_BALANCE = 1000
 
 export const tokens = [
   { id: 'star', name: 'Stjerne', symbol: '★', color: '#f4cc62', ink: '#543509' },
@@ -15,6 +16,8 @@ export type Player = {
   id: number
   name: string
   tokenId: TokenId
+  position: number
+  balance: number
 }
 
 export type PlayerDetails = Pick<Player, 'name' | 'tokenId'>

@@ -34,26 +34,26 @@ const fieldDetails: SpaceDetails[] = [
   { name: 'START', type: 'start' },
   { name: 'Dør', type: 'door' },
   { name: 'Folk', type: 'people' },
-  { name: 'Furnes', type: 'property', price: 10 },
-  { name: 'Løten', type: 'property', price: 1 },
+  { name: 'Løten', type: 'property', price: 100 },
+  { name: 'Furnes', type: 'property', price: 200 },
   { name: 'Dør', type: 'door' },
-  { name: '', type: 'empty' },
+  { name: 'Togstasjon', type: 'station' },
 
   // Venstre side: nedenfra og opp (7–13)
   { name: 'Fengsel', type: 'jail' },
   { name: 'Folk', type: 'people' },
   { name: 'Dør', type: 'door' },
-  { name: 'Folk', type: 'people' },
+  { name: 'Moelv', type: 'property', price: 300 },
   { name: 'Butikk', type: 'shop' },
   { name: 'Dør', type: 'door' },
-  { name: 'Folk', type: 'people' },
+  { name: 'Hamar', type: 'property', price: 500 },
 
   // Øverst: venstre mot høyre (14–20)
   { name: 'Gratisstopp', type: 'free-stop', subtitle: 'Passkontroll' },
   { name: 'Dør', type: 'door' },
-  { name: 'Moelv', type: 'property', price: 50 },
-  { name: 'Hamar', type: 'property', price: 100 },
-  { name: 'Gjøvik', type: 'property', price: 200 },
+  { name: 'Gjøvik', type: 'property', price: 800 },
+  { name: 'Folk', type: 'people' },
+  { name: 'Lillehammer', type: 'property', price: 1000 },
   { name: 'Casino', type: 'casino' },
   { name: 'Togstasjon', type: 'station' },
 
@@ -61,9 +61,9 @@ const fieldDetails: SpaceDetails[] = [
   { name: 'Krig', type: 'war' },
   { name: 'Folk', type: 'people' },
   { name: 'Dør', type: 'door' },
-  { name: 'Lillehammer', type: 'property', price: 1000 },
+  { name: 'Folk', type: 'people' },
   { name: 'Brumunddal', type: 'property', price: 2000 },
-  { name: 'Elverum', type: 'property', price: 5000 },
+  { name: 'Elverum', type: 'property', price: 4000 },
   { name: 'Folk', type: 'people' },
 ]
 
