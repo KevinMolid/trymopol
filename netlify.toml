@@ -1,9 +1,6 @@
-node_modules/
-dist/
-*.tsbuildinfo
-.env
-.env.*
-!.env.example
-*.local
-.DS_Store
-.netlify/
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
